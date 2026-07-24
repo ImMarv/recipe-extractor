@@ -1,0 +1,56 @@
+[
+	{
+		"transcription": "",
+		"extracted": {
+			"is_recipe": true,
+			"title": null,
+			"ingredients": [
+				{
+					"item": "",
+					"yield_amount": null
+				}
+			],
+			"equipment": [""],
+			"instructions": [""]
+		}
+	},
+	{
+		"transcription": "",
+		"extracted": {
+			"is_recipe": false,
+			"title": null,
+			"ingredients": null,
+			"equipment": null,
+			"instructions": null
+		}
+	},
+	{
+		"transcription": "",
+		"extracted": {
+			"is_recipe": true,
+			"title": "",
+			"ingredients": [],
+			"equipment": [],
+			"instructions": []
+		}
+	},
+	{
+		"transcription": "",
+		"extracted": {
+			"is_recipe": true,
+			"title": null,
+			"ingredients": [
+				{
+					"item": "Flour",
+					"yield_amount": "2 cups"
+				},
+				{
+					"item": "Water",
+					"yield_amount": null
+				}
+			],
+			"equipment": ["bowl", "whisk"],
+			"instructions": ["Mix ingredients.", "Bake."]
+		}
+	}
+]
