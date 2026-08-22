@@ -225,3 +225,5 @@ __marimo__/
 # Ignore Joblib files
 *.joblib
 src/requirements.txt
+docs/flow-diagram.drawio
+docs/flow-diagram.drawio
