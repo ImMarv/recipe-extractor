@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ignore Joblib files
+*.joblib
+src/requirements.txt
+docs/flow-diagram.drawio
+docs/flow-diagram.drawio
