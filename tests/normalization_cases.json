@@ -1,56 +1,99 @@
 [
-	{
-		"transcription": "",
-		"extracted": {
-			"is_recipe": true,
-			"title": null,
-			"ingredients": [
-				{
-					"item": "",
-					"yield_amount": null
-				}
-			],
-			"equipment": [""],
-			"instructions": [""]
-		}
-	},
-	{
-		"transcription": "",
-		"extracted": {
-			"is_recipe": false,
-			"title": null,
-			"ingredients": null,
-			"equipment": null,
-			"instructions": null
-		}
-	},
-	{
-		"transcription": "",
-		"extracted": {
-			"is_recipe": true,
-			"title": "",
-			"ingredients": [],
-			"equipment": [],
-			"instructions": []
-		}
-	},
-	{
-		"transcription": "",
-		"extracted": {
-			"is_recipe": true,
-			"title": null,
-			"ingredients": [
-				{
-					"item": "Flour",
-					"yield_amount": "2 cups"
-				},
-				{
-					"item": "Water",
-					"yield_amount": null
-				}
-			],
-			"equipment": ["bowl", "whisk"],
-			"instructions": ["Mix ingredients.", "Bake."]
-		}
-	}
+  {
+    "name": "brownies",
+    "transcription": "Title: Best Brownies. Ingredients: 2 cups flour, 1 cup cocoa powder, 2 eggs, 1 cup water. Instructions: Mix the dry ingredients. Add the wet ingredients. Bake at 350°F for 25 minutes.",
+    "expected": {
+      "is_recipe": true,
+      "title": "Best Brownies",
+      "ingredients": [
+        { "item": "flour", "amount": "2", "unit": "cups", "prep": null },
+        { "item": "cocoa powder", "amount": "1", "unit": "cup", "prep": null },
+        { "item": "eggs", "amount": "2", "unit": null, "prep": null },
+        { "item": "water", "amount": "1", "unit": "cup", "prep": null }
+      ],
+      "equipment": ["mixing bowl", "whisk", "baking dish"],
+      "instructions": [
+        "Mix the dry ingredients.",
+        "Add the wet ingredients.",
+        "Bake at 350°F for 25 minutes."
+      ]
+    }
+  },
+  {
+    "name": "not-a-recipe",
+    "transcription": "Reminder: buy milk and eggs at the store after work.",
+    "expected": {
+      "is_recipe": false,
+      "title": null,
+      "ingredients": [],
+      "equipment": [],
+      "instructions": []
+    }
+  },
+  {
+    "name": "One-pot-creamy-onion-pasta",
+    "recipe": "Recipes that are better than takeout episode 14 one pot creamy French onion pasta Start by warming up your onions Slice and then add your pot with some oil and butter I'm gonna show you guys how to caramelize these in like 10-15 minutes Let them get nice and brown on the bottom and then deglaze with a little bit of water And again, just keep doing this so your onions are nice and caramelized Add your pancetta let it get nice and crispy and then add your garlic Mix everything together and then deglaze with a touch of white wine salt a little bit of thyme fresh rosemary Add in your dry pasta and your beef broth Once you're about here add your heavy cream and parmesan then a nice top layer of fresh career. There's nothing better than.",
+    "expected": {
+      "is_recipe": true,
+      "title": "One Pot Creamy French Onion Pasta",
+      "ingredients": [
+        { "item": "onions", "amount": null, "unit": null, "prep": "sliced" },
+        { "item": "oil", "amount": null, "unit": null, "prep": null },
+        { "item": "butter", "amount": null, "unit": null, "prep": null },
+        { "item": "pancetta", "amount": null, "unit": null, "prep": null },
+        { "item": "garlic", "amount": null, "unit": null, "prep": null },
+        { "item": "white wine", "amount": null, "unit": null, "prep": null },
+        { "item": "salt", "amount": null, "unit": null, "prep": null },
+        { "item": "thyme", "amount": null, "unit": null, "prep": "fresh" },
+        { "item": "rosemary", "amount": null, "unit": null, "prep": "fresh" },
+        { "item": "pasta", "amount": null, "unit": null, "prep": "dry" },
+        { "item": "beef broth", "amount": null, "unit": null, "prep": null },
+        { "item": "heavy cream", "amount": null, "unit": null, "prep": null },
+        { "item": "parmesan", "amount": null, "unit": null, "prep": null }
+      ],
+      "equipment": ["pot"],
+      "instructions": [
+        "Warm up the onions.",
+        "Slice the onions and add them to the pot with oil and butter.",
+        "Caramelize the onions for about 10-15 minutes, deglazing with water as needed until nicely caramelized.",
+        "Add the pancetta and let it get crispy, then add the garlic.",
+        "Mix everything together and deglaze with a touch of white wine, salt, fresh thyme, and fresh rosemary.",
+        "Add the dry pasta and beef broth to the pot.",
+        "Add the heavy cream and parmesan, then top with fresh herbs."
+      ]
+    }
+  },
+  {
+    "name": "arayes",
+    "recipe": "Dinners you'll actually make. Episode 19. A rice that are surprisingly so easy, you're gonna want to make these every day. Just combine ground beef with these spices, tomato paste, garlic, onion, and parsley. Half the pitas into pockets, stuff with the meat, and brush with olive oil before cooking. If you want to save recipes just like this one, add them into the Osta app I created, so you can have all your favorite recipes in one place, and you can even save unlimited recipes for free, unlike the other apps that'll charge you. Now pan fry the pitas until golden before tossing into the oven. While they bake, you're gonna mix together lemon juice, garlic, tahini, spices, fresh herbs, and olive oil. Take a big bite, hope they're cooked through, and enjoy.",
+    "expected": {
+      "is_recipe": true,
+      "title": "Pita Pockets with Spiced Meat and Tahini Sauce",
+      "ingredients": [
+        { "item": "ground beef", "amount": null, "unit": null, "prep": null },
+        { "item": "spices", "amount": null, "unit": null, "prep": null },
+        { "item": "tomato paste", "amount": null, "unit": null, "prep": null },
+        { "item": "garlic", "amount": null, "unit": null, "prep": null },
+        { "item": "onion", "amount": null, "unit": null, "prep": null },
+        { "item": "parsley", "amount": null, "unit": null, "prep": null },
+        { "item": "pitas", "amount": null, "unit": null, "prep": null },
+        { "item": "olive oil", "amount": null, "unit": null, "prep": null },
+        { "item": "lemon juice", "amount": null, "unit": null, "prep": null },
+        { "item": "garlic", "amount": null, "unit": null, "prep": null },
+        { "item": "tahini", "amount": null, "unit": null, "prep": null },
+        { "item": "spices", "amount": null, "unit": null, "prep": null },
+        { "item": "herbs", "amount": null, "unit": null, "prep": "fresh" },
+        { "item": "olive oil", "amount": null, "unit": null, "prep": null }
+      ],
+      "equipment": ["oven"],
+      "instructions": [
+        "Combine ground beef with spices, tomato paste, garlic, onion, and parsley.",
+        "Halve the pitas into pockets and stuff with the meat mixture.",
+        "Brush the stuffed pitas with olive oil before cooking.",
+        "Pan-fry the pitas until golden, then transfer to the oven to finish baking.",
+        "While the pitas bake, mix together lemon juice, garlic, tahini, spices, fresh herbs, and olive oil to make the sauce.",
+        "Serve the pitas with the sauce once cooked through."
+      ]
+    }
+  }
 ]
