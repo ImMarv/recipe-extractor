@@ -2,7 +2,16 @@ import joblib
 from pathlib import Path
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.feature_extraction.text import TfidfVectorizer
-from ..enums import IntakeState
+from enum import Enum
+
+
+#region Enums
+class IntakeState(Enum):
+    """Enum representing the possible states of an intake process."""
+    PASS = "pass"
+    REJECT = "reject"
+    DOUBT = "doubt"
+#endregion
 
 
 class IntakeHelper:
