@@ -51,14 +51,30 @@ class Normalizer(ABC):
 
     def normalize_recipe(
         self,
-        transcript: str,
+        transcript: str | None = None,
+        description: str | None = None,
         *,
-        handler: BaseLLMHandler | None = None,
         system_prompt: str | None = None,
         max_retries: int = 3,
     ) -> RecipeItem:
-        if not transcript or not transcript.strip():
-            raise ValueError("transcript must not be empty")
+        """_summary_
+
+        Args:
+            description (str | None, optional): _description_. Intakes extracted description. Defaults to None.
+            transcript (str | None, optional): _description_. Intakes extracted transcript. Defaults to None.
+            system_prompt (str | None, optional): _description_. Defaults to None.
+            max_retries (int, optional): _description_. Defaults to 3.
+
+        Raises:
+            ValueError: _description_
+
+        Returns:
+            RecipeItem: _description_
+        """
+        if transcript is None and description is None:
+            raise ValueError("Either transcript or description must be provided.")
+        if transcript is None:
+            transcript = description if description is not None else ""
 
         return self._call_with_retry(
             transcript=transcript.strip(),
