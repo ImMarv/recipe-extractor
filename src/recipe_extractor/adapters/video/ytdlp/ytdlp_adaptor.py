@@ -1,7 +1,11 @@
+from typing import Any
+
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
+
 from ..abc_base_scraper import BaseScraper
-from typing import Any, Dict
+
+
 class YtDlpAdaptor(BaseScraper):
     """Adapter for yt-dlp library to extract metadata and audio from video URLs"""
 
@@ -21,7 +25,6 @@ class YtDlpAdaptor(BaseScraper):
                 }
         except DownloadError as e:
             raise RuntimeError(f"Failed to extract metadata: {e}") from e
-        
         
     def extract_audio(self, url: str, output_path: str) -> None:
         ydl_opts = {
