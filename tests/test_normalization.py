@@ -25,7 +25,7 @@ class DummyNormalizer(Normalizer):
 
 
 class OllamaNormalizer(Normalizer):
-    def __init__(self, model: str = "qwen2.5:3b"):
+    def __init__(self, model: str):
         self.model = model
         self.calls = []
 
@@ -92,7 +92,7 @@ def test_normalizer_service_delegates_to_normalizer():
     ])
     service = NormalizerService(normalizer)
 
-    recipe = service.normalize_recipe("Mix the ingredients.")
+    recipe = service.init_normalization("Mix the ingredients.")
 
     assert isinstance(recipe, RecipeItem)
     assert recipe.title == "Brownies"
@@ -126,7 +126,7 @@ def test_fixture_cases_validate_recipe_normalization(case):
 def test_ollama_normalizer_prompt_works_for_recipe_text():
     _require_ollama()
 
-    normalizer = OllamaNormalizer(model="qwen2.5:3b")
+    normalizer = OllamaNormalizer(model="gemma3:4b-it-qat") #note: this should change to a simpler model. hardcoded for now for ease of use.
     transcript = (
         "Title: Best Brownies. Ingredients: 2 cups flour, 1 cup cocoa powder, 2 eggs, 1 cup water. "
         "Instructions: Mix the dry ingredients. Add the wet ingredients. Bake at 350°F for 25 minutes."
