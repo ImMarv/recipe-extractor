@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 from abc import ABC, abstractmethod
 from typing import Any
-from ...adapters.llm.generic_llm_handler import BaseLLMHandler
 
 from ...adapters.llm.dto import RecipeItem
+
 
 class Normalizer(ABC):
     """Abstract normalizer for turning transcript text into structured recipes."""
@@ -71,10 +71,6 @@ class Normalizer(ABC):
         Returns:
             RecipeItem: _description_
         """
-        if transcript is None and description is None:
-            raise ValueError("Either transcript or description must be provided.")
-        if transcript is None:
-            transcript = description if description is not None else ""
 
         return self._call_with_retry(
             transcript=transcript.strip(),
