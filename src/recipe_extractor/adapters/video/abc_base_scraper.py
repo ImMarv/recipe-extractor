@@ -21,10 +21,3 @@ class BaseScraper(ABC):
             url (str): The video url to extract audio from
             output_path (str): The path where the extracted audio will be saved
         """
-    def peek_audio(self, url: str, output_path: str) -> None:
-        """Peeks the audio from the video url without downloading it
-
-        Args:
-            url (str): The video url to peek audio from
-            output_path (str): The path where the peeked audio will be saved
-        """
