@@ -1,4 +1,4 @@
-﻿﻿from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
@@ -6,8 +6,11 @@ from pathlib import Path
 import ollama
 import pytest
 
-from recipe_extractor.modules.normalization.normalizer_tools.dto import RecipeItem
 from src.recipe_extractor.modules.normalization.normalizer import Normalizer
+from src.recipe_extractor.modules.normalization.normalizer_tools.dto import RecipeItem
+from src.recipe_extractor.modules.normalization.normalizer_tools.providers.ollama_handler import (
+    OllamaHandler,
+)
 from src.recipe_extractor.modules.normalization.service import NormalizerService
 
 
@@ -22,28 +25,6 @@ class DummyNormalizer(Normalizer):
         if isinstance(value, Exception):
             raise value
         return value
-
-
-class OllamaNormalizer(Normalizer):
-    def __init__(self, model: str):
-        self.model = model
-        self.calls = []
-
-    def _make_request(self, *, transcript: str, system_prompt: str):
-        self.calls.append((transcript, system_prompt))
-        response = ollama.chat(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": f"<source_content>{transcript}</source_content>"},
-            ],
-            stream=False,
-            format="json",
-        )
-        content = response.get("message", {}).get("content")
-        if isinstance(content, list):
-            return "".join(part.get("text", "") for part in content if isinstance(part, dict))
-        return content
 
 
 def _normalize_fixture_case(raw_case):
@@ -126,7 +107,7 @@ def test_fixture_cases_validate_recipe_normalization(case):
 def test_ollama_normalizer_prompt_works_for_recipe_text():
     _require_ollama()
 
-    normalizer = OllamaNormalizer(model="gemma3:4b-it-qat") #note: this should change to a simpler model. hardcoded for now for ease of use.
+    normalizer = OllamaHandler(model="gemma3:4b-it-qat") #note: this should change to a simpler model. hardcoded for now for ease of use.
     transcript = (
         "Title: Best Brownies. Ingredients: 2 cups flour, 1 cup cocoa powder, 2 eggs, 1 cup water. "
         "Instructions: Mix the dry ingredients. Add the wet ingredients. Bake at 350°F for 25 minutes."
