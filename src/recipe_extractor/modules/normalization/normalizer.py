@@ -4,7 +4,7 @@ import json
 from abc import ABC, abstractmethod
 from typing import Any
 
-from ...adapters.llm.dto import RecipeItem
+from .normalizer_tools.dto import RecipeItem
 
 
 class Normalizer(ABC):
@@ -86,16 +86,20 @@ class Normalizer(ABC):
         max_retries: int = 3,
     ) -> RecipeItem:
         last_error: Exception | None = None
+        transient_errors = self._transient_errors()
 
-        for _ in range(max_retries):
+        for attempt in range(max_retries):
             try:
-                raw_response = self._make_request(
+                raw = self._make_request(
                     transcript=transcript,
                     system_prompt=system_prompt,
-                )
-                return self._parse_recipe(raw_response)
-            except (TypeError, ValueError) as exc:  # pragma: no cover - retry path is validated via tests
+                ) 
+                return self._parse_recipe(raw)
+            except (TypeError, ValueError) as exc:
                 last_error = exc
+            except self._transient_errors() as exc:
+                last_error = exc
+                self._backoff(attempt)
 
         raise RuntimeError("Failed to normalize recipe after retries") from last_error
 
@@ -173,3 +177,11 @@ class Normalizer(ABC):
                 response_text = response_text.removesuffix("```")
 
         return response_text.strip()
+
+    def _transient_errors(self) -> tuple[type[Exception], ...]:
+        """Provider-specific exception types worth retrying on (rate limit, network)."""
+        return ()
+
+    def _backoff(self, attempt: int) -> None:
+            import time
+            time.sleep(2 ** attempt)

@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+﻿﻿from __future__ import annotations
 
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import ollama
 import pytest
 
-from src.recipe_extractor.adapters.llm.dto import RecipeItem
+from recipe_extractor.modules.normalization.normalizer_tools.dto import RecipeItem
 from src.recipe_extractor.modules.normalization.normalizer import Normalizer
 from src.recipe_extractor.modules.normalization.service import NormalizerService
 
