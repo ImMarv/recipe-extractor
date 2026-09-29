@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .normalizer import Normalizer
-from ...adapters.llm.dto import RecipeItem
+from .normalizer_tools.dto import RecipeItem
 
 
 class NormalizerService:
@@ -11,8 +11,7 @@ class NormalizerService:
     def init_normalization(
         self,
         transcript: str | None = None,
-        description: str | None = None,
-        **kwargs
+        description: str | None = None
     ) -> RecipeItem:
         """_summary_
 
