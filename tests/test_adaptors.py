@@ -1,7 +1,10 @@
 import json
 from pathlib import Path
+
 import pytest
-from src.recipe_extractor.adapters.video.abc_base_scraper import BaseScraper
+
+from src.adapters.video.abc_base_scraper import BaseScraper
+
 
 class YTDLPDummy(BaseScraper):
     def __init__(self, responses):
