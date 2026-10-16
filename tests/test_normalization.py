@@ -6,12 +6,12 @@ from pathlib import Path
 import ollama
 import pytest
 
-from src.recipe_extractor.modules.normalization.normalizer import Normalizer
-from src.recipe_extractor.modules.normalization.normalizer_tools.dto import RecipeItem
-from src.recipe_extractor.modules.normalization.normalizer_tools.providers.ollama_handler import (
+from src.modules.normalization.normalizer import Normalizer
+from src.modules.normalization.normalizer_tools.dto import RecipeItem
+from src.modules.normalization.normalizer_tools.providers.ollama_handler import (
     OllamaHandler,
 )
-from src.recipe_extractor.modules.normalization.service import NormalizerService
+from src.modules.normalization.service import NormalizerService
 
 
 class DummyNormalizer(Normalizer):
