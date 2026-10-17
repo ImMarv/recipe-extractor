@@ -14,7 +14,7 @@ class OpenAIHandler(Normalizer):
         self.client = client or OpenAI()
         self.model = model
 
-    async def _make_request(self, *, transcript: str, system_prompt: str) -> Any:
+    async def _make_request(self, *, intake: str, system_prompt: str) -> Any:
         """Send the request to the backing LLM and return the raw response payload."""
 
         response = self.client.responses.parse(
@@ -26,7 +26,7 @@ class OpenAIHandler(Normalizer):
                 },
                 {
                     "role": "user",
-                    "content": f"<source_content>{transcript}</source_content>",
+                    "content": f"<source_content>{intake}</source_content>",
                 },
             ],
             text_format=Recipe,
