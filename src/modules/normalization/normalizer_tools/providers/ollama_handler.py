@@ -14,10 +14,10 @@ class OllamaHandler(Normalizer):
         self.client = client or ollama
         self.model = model or "qwen2.5:3b"
 
-    def _make_request(self, *, transcript: str, system_prompt: str) -> Any:
+    def _make_request(self, *, intake: str, system_prompt: str) -> Any:
         messages = [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"<source_content>{transcript}</source_content>"},
+            {"role": "user", "content": f"<source_content>{intake}</source_content>"},
         ]
         response = self.client.chat(
             model=self.model,

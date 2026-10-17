@@ -10,7 +10,7 @@ class NormalizerService:
 
     def init_normalization(
         self,
-        intake: str | None = None
+        intake_recipe: str | None = None
     ) -> RecipeItem:
         """_summary_
 
@@ -26,4 +26,4 @@ class NormalizerService:
         Returns:
             RecipeItem: _description_
         """
-        return self.normalizer.normalize_recipe(intake)
+        return self.normalizer.normalize_recipe(intake=intake_recipe)
