@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 from pathlib import Path
@@ -34,11 +34,18 @@ def _normalize_fixture_case(raw_case):
 
     normalized_expected = json.loads(json.dumps(expected, ensure_ascii=False))
     for ingredient in normalized_expected.get("ingredients") or []:
-        if isinstance(ingredient, dict) and "yield_amount" in ingredient and "yield" not in ingredient:
+        if (
+            isinstance(ingredient, dict)
+            and "yield_amount" in ingredient
+            and "yield" not in ingredient
+        ):
             ingredient["yield"] = ingredient.pop("yield_amount")
 
     return {
-        "name": raw_case.get("name") or raw_case.get("recipe") or raw_case.get("transcription") or "case",
+        "name": raw_case.get("name")
+        or raw_case.get("recipe")
+        or raw_case.get("transcription")
+        or "case",
         "recipe": raw_case.get("recipe") or raw_case.get("transcription") or "",
         "expected": normalized_expected,
     }
@@ -49,12 +56,16 @@ def _load_cases():
     if candidate.exists():
         raw_cases = json.loads(candidate.read_text(encoding="utf-8"))
         return [_normalize_fixture_case(case) for case in raw_cases]
-    raise FileNotFoundError("No normalization fixture file found in tests/; expected normalization_cases.json or normaliztion_llm_cases.json")
+    raise FileNotFoundError(
+        "No normalization fixture file found in tests/; expected normalization_cases.json or normaliztion_llm_cases.json"
+    )
 
 
 def _assert_recipe_matches(actual: RecipeItem, expected: dict):
     expected_model = RecipeItem.model_validate(expected)
-    assert actual.model_dump(by_alias=True, exclude_none=True) == expected_model.model_dump(by_alias=True, exclude_none=True)
+    assert actual.model_dump(
+        by_alias=True, exclude_none=True
+    ) == expected_model.model_dump(by_alias=True, exclude_none=True)
 
 
 def _require_ollama():
@@ -68,9 +79,11 @@ def _require_ollama():
 
 
 def test_normalizer_service_delegates_to_normalizer():
-    normalizer = DummyNormalizer([
-        '{"is_recipe": true, "title": "Brownies", "ingredients": [], "equipment": [], "instructions": []}',
-    ])
+    normalizer = DummyNormalizer(
+        [
+            '{"is_recipe": true, "title": "Brownies", "ingredients": [], "equipment": [], "instructions": []}',
+        ]
+    )
     service = NormalizerService(normalizer)
 
     recipe = service.init_normalization("Mix the ingredients.")
@@ -81,10 +94,12 @@ def test_normalizer_service_delegates_to_normalizer():
 
 
 def test_normalizer_retries_before_succeeding():
-    normalizer = DummyNormalizer([
-        ValueError("temporary failure"),
-        '{"is_recipe": true, "title": "Soup", "ingredients": [], "equipment": [], "instructions": []}',
-    ])
+    normalizer = DummyNormalizer(
+        [
+            ValueError("temporary failure"),
+            '{"is_recipe": true, "title": "Soup", "ingredients": [], "equipment": [], "instructions": []}',
+        ]
+    )
 
     recipe = normalizer.normalize_recipe("Make soup.")
 
@@ -95,7 +110,9 @@ def test_normalizer_retries_before_succeeding():
 @pytest.mark.parametrize(
     "case",
     _load_cases(),
-    ids=lambda item: item.get("name") or item.get("recipe") or item.get("transcription") or "case",
+    ids=lambda item: (
+        item.get("name") or item.get("recipe") or item.get("transcription") or "case"
+    ),
 )
 def test_fixture_cases_validate_recipe_normalization(case):
     normalizer = DummyNormalizer([json.dumps(case["expected"], ensure_ascii=False)])
@@ -103,11 +120,15 @@ def test_fixture_cases_validate_recipe_normalization(case):
     _assert_recipe_matches(recipe, case["expected"])
 
 
-@pytest.mark.skipif(not hasattr(ollama, "chat"), reason="Ollama Python client is unavailable")
+@pytest.mark.skipif(
+    not hasattr(ollama, "chat"), reason="Ollama Python client is unavailable"
+)
 def test_ollama_normalizer_prompt_works_for_recipe_text():
     _require_ollama()
 
-    normalizer = OllamaHandler(model="gemma3:4b-it-qat") #note: this should change to a simpler model. hardcoded for now for ease of use.
+    normalizer = OllamaHandler(
+        model="gemma3:4b-it-qat"
+    )  # note: this should change to a simpler model. hardcoded for now for ease of use.
     transcript = (
         "Title: Best Brownies. Ingredients: 2 cups flour, 1 cup cocoa powder, 2 eggs, 1 cup water. "
         "Instructions: Mix the dry ingredients. Add the wet ingredients. Bake at 350°F for 25 minutes."

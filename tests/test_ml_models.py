@@ -7,6 +7,7 @@ from src.modules.intake.helpers.intake_helpers import IntakeHelper
 
 JSON_PATH = Path(__file__).parent / "description_cases.json"
 
+
 def load_test_cases():
     """Helper function to load cases from the JSON file safely."""
     if not JSON_PATH.exists():
@@ -17,6 +18,7 @@ def load_test_cases():
 
     # Returns a list of tuples: [("text", "expected"), ...]
     return [(case["text"], case["expected"]) for case in data]
+
 
 class TestMLModels:
     """Test suite for ML model predictions"""

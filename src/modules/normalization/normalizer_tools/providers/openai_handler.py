@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from importlib import import_module
 from typing import Any
-from ..dto import Recipe
-from openai import OpenAI, APIError, OpenAIError, RateLimitError
+
+from openai import OpenAI
+
 from ...normalizer import Normalizer
+from ..dto import Recipe
 
 
 class OpenAIHandler(Normalizer):
