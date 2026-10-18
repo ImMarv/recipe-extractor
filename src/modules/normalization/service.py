@@ -8,10 +8,7 @@ class NormalizerService:
     def __init__(self, normalizer: Normalizer):
         self.normalizer = normalizer
 
-    def init_normalization(
-        self,
-        intake_recipe: str | None = None
-    ) -> RecipeItem:
+    def init_normalization(self, intake_recipe: str | None = None) -> RecipeItem:
         """_summary_
 
         Args:

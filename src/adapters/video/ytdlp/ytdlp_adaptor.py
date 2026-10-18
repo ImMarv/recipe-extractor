@@ -11,40 +11,36 @@ class YtDlpAdaptor(BaseScraper):
 
     def extract_description(self, url: str) -> dict:
         ydl_opts: dict[str, Any] = {
-            'quiet': True,
-            'skip_download': True,
-            'js-runtimes': ['node', 'deno', 'quickjs'],
+            "quiet": True,
+            "skip_download": True,
+            "js-runtimes": ["node", "deno", "quickjs"],
         }
-        try: 
-            with YoutubeDL(ydl_opts) as ydl: # type: ignore
+        try:
+            with YoutubeDL(ydl_opts) as ydl:  # type: ignore
                 info_dict = ydl.extract_info(url, download=False)
                 return {
-                    'title': info_dict.get('title', ''),
-                    'description': info_dict.get('description', ''),
-                    'uploader': info_dict.get('uploader', ''),
-                    'upload_date': info_dict.get('upload_date', '')
+                    "title": info_dict.get("title", ""),
+                    "description": info_dict.get("description", ""),
+                    "uploader": info_dict.get("uploader", ""),
+                    "upload_date": info_dict.get("upload_date", ""),
                 }
         except DownloadError as e:
             raise RuntimeError(f"Failed to extract metadata: {e}") from e
-        
+
     def extract_audio(self, url: str, output_path: str) -> None:
         ydl_opts = {
-            'format': 'bestaudio/best',
-            'outtmpl': output_path,
-            'quiet': True,
-            'extractor_args': {
-                'youtube': {
-                    'player_client': ['web', 'android', 'tv']
+            "format": "bestaudio/best",
+            "outtmpl": output_path,
+            "quiet": True,
+            "extractor_args": {"youtube": {"player_client": ["web", "android", "tv"]}},
+            "postprocessors": [
+                {
+                    "key": "FFmpegExtractAudio",
+                    "preferredcodec": "mp3",
+                    "preferredquality": "192",
                 }
-            },
-            'postprocessors': [{
-                'key': 'FFmpegExtractAudio',
-                'preferredcodec': 'mp3',
-                'preferredquality': '192',
-            }],
-            'postprocessor_args': {
-                'ffmpeg' :['-ac', '1']
-            }
+            ],
+            "postprocessor_args": {"ffmpeg": ["-ac", "1"]},
         }
-        with YoutubeDL(ydl_opts) as ydl: # type: ignore
+        with YoutubeDL(ydl_opts) as ydl:  # type: ignore
             ydl.download([url])
