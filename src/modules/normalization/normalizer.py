@@ -49,12 +49,11 @@ class Normalizer(ABC):
     - "item": the ingredient name ONLY — no quantities, no units, no preparation notes. For example: "onion", "garlic", "red pepper flakes", "heavy cream". Never include numbers, measurements, or words like "small", "large", or "cloves" in this field unless they are part of the ingredient's proper name (e.g. "baby spinach").
     - "amount": the numeric quantity only, exactly as written in the source (e.g. "1/2", "2-3", "a pinch"). Do not include the unit here. Use null if no amount is given.
     - "unit": the unit of measurement only (e.g. "cup", "tbsp", "oz", "g"). Use null if no unit is given.
-    - "prep": preparation instructions for this ingredient only (e.g. "diced", "melted", "room temperature"). Use null if none apply. Never use "None" as a string — use JSON null.
-    - Serving size notes (e.g. "Serves 4") are not ingredient prep; omit them entirely.
+    - "prep": preparation instructions for this ingredient only, in this case mise en place. This describes the prior preparation required as per the recipe (e.g. "diced", "melted", "room temperature", "rinsed"). Use null if none apply. Never use "None" as a string — use JSON null.
 
     EQUIPMENT RULES:
     - "equipment" must list only physical cooking tools and vessels explicitly named in the source text (e.g. "large skillet", "pasta pot", "colander").
-    - Never list ingredients, food items, or recipe components as equipment.
+    - Ingredients, cooking methods, or any food items are NOT equipment. Do not include them in this list.
     """
 
     def normalize_recipe(
