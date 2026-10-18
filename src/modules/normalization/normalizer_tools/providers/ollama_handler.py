@@ -12,7 +12,7 @@ class OllamaHandler(Normalizer):
 
     def __init__(self, client=None, model: str = "qwen2.5:0.5b") -> None:
         self.client = client or ollama
-        self.model = model or "qwen2.5:3b"
+        self.model = model or "qwen2.5:0.5b"
 
     def _make_request(self, *, intake: str, system_prompt: str) -> Any:
         messages = [
@@ -27,7 +27,9 @@ class OllamaHandler(Normalizer):
         )
         content = response.get("message", {}).get("content")
         if isinstance(content, list):
-            return "".join(part.get("text", "") for part in content if isinstance(part, dict))
+            return "".join(
+                part.get("text", "") for part in content if isinstance(part, dict)
+            )
         return content
 
     def _transient_errors(self) -> tuple[type[Exception], ...]:
