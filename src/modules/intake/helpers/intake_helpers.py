@@ -1,13 +1,25 @@
-import joblib
+from enum import Enum
 from pathlib import Path
-from sklearn.naive_bayes import MultinomialNB
+
+import joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
-from ..enums import IntakeState
+from sklearn.naive_bayes import MultinomialNB
+
+
+# region Enums
+class IntakeState(Enum):
+    """Enum representing the possible states of an intake process."""
+
+    PASS = "pass"
+    REJECT = "reject"
+    DOUBT = "doubt"
+
+
+# endregion
 
 
 class IntakeHelper:
-    """Helper class for intake related operations
-    """
+    """Helper class for intake related operations"""
 
     def __init__(self):
         """Initialize the IntakeHelper class"""
@@ -32,12 +44,14 @@ class IntakeHelper:
         Returns:
             tuple: (model, vectorizer)
         """
-        artifacts_path = Path(__file__).resolve().parents[3] / "ml_models" / "recipe_model.joblib"
+        artifacts_path = (
+            Path(__file__).resolve().parents[3] / "ml_models" / "recipe_model.joblib"
+        )
         if not artifacts_path.exists():
             raise FileNotFoundError(f"Artifacts file not found at {artifacts_path}")
         artifacts = joblib.load(artifacts_path)
         return artifacts["model"], artifacts["vectorizer"]
-    
+
     def _classify(self, score: float) -> IntakeState:
         """Classify the intake based on the score
 

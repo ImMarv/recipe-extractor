@@ -61,7 +61,7 @@ This tool will be a small, quick project I intend to make really quickly.
 ## ML Tools
 This will use some machine learning. Important to outline what we'll do
 ### Recipe Identifier - TF-IDF with Naive Bayes
-The recipe identifier is an ideal way to discern between recipes and non recipe texts. This should allow me to essentially create a system that can correctly identify what is a recipe and what isn't. It will use a 2.9 million dataset from Kaggle: https://www.kaggle.com/datasets/wilmerarltstrmberg/recipe-dataset-over-2m/data and the 
+The recipe identifier is an ideal way to discern between recipes and non recipe texts. This should allow me to essentially create a system that can correctly identify what is a recipe and what isn't. It will use a 2.9 million dataset from Kaggle: https://www.kaggle.com/datasets/wilmerarltstrmberg/recipe-dataset-over-2m/data and a dataset from Kaggle.
 #### Pre-processing
 Pre-processing will be a 2 step process: cleaning and stemming. Remember:
 1. Cleaning involves keeping the text to strictly text. No symbols or numbers
@@ -70,8 +70,11 @@ Pre-processing will be a 2 step process: cleaning and stemming. Remember:
 Lemmatization is unnecessary, as the approach we took should do it by itself!
  As we're using two columns from the dataset that seem to be fairly clean, the only real thing to do before this is to lowercase everything. 
 
-## Steps
-1. Intake.Pass = normaliztion -> output
-	Remember normalization is what we do to format the transcript into a full recipe. Here the model is called, we use a prompt to hard format the recipe, and we hope for the best.
-2. Intake.Doubt = transcription -> normalization -> output
-	We get the transcript for the video. Of course, we first peek and see if we get something that aligns closer with a model, and if we don't, then we simply skip it.
+## The logic
+We have various separate modules that each do separate tasks:
+1. Intake - The intake reads and verifies the input obtained from the video/source. The intake's job is solely to check the input and send it to the required service based on a final decision and other checks (the main one is if it a recipe or not).
+2. Transcription - The transcription service is essentially the speech to text system. It gets the audio from the source video, and turns the speech into text. The system will be system agnostic, so it works with any API.
+3. Normalization - The normalization service turns free flow text into a structured file (JSON). In this step we use an LLM. We could make a light check to ensure we are formatting a valid recipe before normalizing. This exclusively takes inputs from both the intake service and the transcription service
+4. Output - The output simply beautifies the structure of the file into something more visually appealing.
+
+In general, the flow of the program is shown in the flow-diagram.drawio file.
