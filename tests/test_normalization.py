@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
@@ -19,8 +19,8 @@ class DummyNormalizer(Normalizer):
         self.responses = iter(responses)
         self.calls = []
 
-    def _make_request(self, *, transcript: str, system_prompt: str):
-        self.calls.append((transcript, system_prompt))
+    def _make_request(self, *, intake: str, system_prompt: str):
+        self.calls.append((intake, system_prompt))
         value = next(self.responses)
         if isinstance(value, Exception):
             raise value
@@ -101,7 +101,7 @@ def test_normalizer_retries_before_succeeding():
         ]
     )
 
-    recipe = normalizer.normalize_recipe("Make soup.")
+    recipe = normalizer.normalize_recipe(intake="Make soup.")
 
     assert recipe.title == "Soup"
     assert len(normalizer.calls) == 2
@@ -116,7 +116,7 @@ def test_normalizer_retries_before_succeeding():
 )
 def test_fixture_cases_validate_recipe_normalization(case):
     normalizer = DummyNormalizer([json.dumps(case["expected"], ensure_ascii=False)])
-    recipe = normalizer.normalize_recipe(case["recipe"])
+    recipe = normalizer.normalize_recipe(intake=case["recipe"])
     _assert_recipe_matches(recipe, case["expected"])
 
 
@@ -134,7 +134,7 @@ def test_ollama_normalizer_prompt_works_for_recipe_text():
         "Instructions: Mix the dry ingredients. Add the wet ingredients. Bake at 350°F for 25 minutes."
     )
 
-    recipe = normalizer.normalize_recipe(transcript)
+    recipe = normalizer.normalize_recipe(intake=transcript)
 
     assert isinstance(recipe, RecipeItem)
     assert recipe.is_recipe is True
