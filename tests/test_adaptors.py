@@ -22,6 +22,16 @@ class YTDLPDummy(BaseScraper):
     def extract_audio(self, url: str, output_path: str) -> None:
         pass
 
+    def extract_comments(self, url: str) -> list[dict]:
+        return [
+            {
+                "author": comment.get("author", ""),
+                "text": comment.get("text", ""),
+                "like_count": comment.get("like_count", 0),
+            }
+            for comment in self.responses.get("comments", [])
+        ]
+
 
 # Load test cases from adapter_cases.json
 def _load_cases():
@@ -41,3 +51,13 @@ def test_extract_description_ytdlp(cases):
     adaptor = YTDLPDummy(cases["response"])
     result = adaptor.extract_description(cases["url"])
     assert result == cases["expected"]
+
+
+@pytest.mark.parametrize(
+    "cases",
+    [case for case in _load_cases() if case["response"].get("comments")],
+)
+def test_extract_comments_ytdlp(cases):
+    adaptor = YTDLPDummy(cases["response"])
+    result = adaptor.extract_comments(cases["url"])
+    assert result == cases["expected_comments"]
