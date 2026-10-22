@@ -23,8 +23,8 @@ class RecipeItem(BaseModel):
         return self.model_dump()
 
 
-class Recipe(BaseModel):
-    recipe_source_platform: str
-    recipe_source_platform_url: str
-    recipe_source_language: str
+class RecipeData(BaseModel):
+    source_platform: str
+    source_platform_url: str
+    source_language: str
     recipe: RecipeItem
