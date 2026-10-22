@@ -44,3 +44,32 @@ class YtDlpAdaptor(BaseScraper):
         }
         with YoutubeDL(ydl_opts) as ydl:  # type: ignore
             ydl.download([url])
+
+    def extract_comments(self, url: str) -> list[dict]: # tests needed
+        ydl_opts = {
+            "quiet": True,
+            "skip_download": True,
+            "extractor_args": {
+                "youtube": {
+                    "player_client": ["web", "android", "tv"]},
+                    "max_comments": [5, 0],
+            "getcomments": True,
+            },
+            "js-runtimes": ["node", "deno", "quickjs"]
+        }
+        # check what extractor is being used
+        try:
+            with YoutubeDL(ydl_opts) as ydl:  # type: ignore
+                info_dict = ydl.extract_info(url, download=False)
+                comments = info_dict.get("comments", [])
+                # check individual comment like count
+                return [
+                    {
+                        "author": comment.get("author", ""),
+                        "text": comment.get("text", ""),
+                        "like_count": comment.get("like_count", 0),
+                    }
+                    for comment in comments
+                ]
+        except DownloadError as e:
+            raise RuntimeError(f"Failed to extract comments: {e}") from e
