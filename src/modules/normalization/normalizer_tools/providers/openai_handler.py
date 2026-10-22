@@ -5,7 +5,7 @@ from typing import Any
 from openai import OpenAI
 
 from ...normalizer import Normalizer
-from ..dto import Recipe
+from ..dto import RecipeData
 
 
 class OpenAIHandler(Normalizer):
@@ -30,6 +30,6 @@ class OpenAIHandler(Normalizer):
                     "content": f"<source_content>{intake}</source_content>",
                 },
             ],
-            text_format=Recipe,
+            text_format=RecipeData,
         )
         return response
