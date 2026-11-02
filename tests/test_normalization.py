@@ -7,7 +7,7 @@ import ollama
 import pytest
 
 from src.modules.normalization.normalizer import Normalizer
-from src.modules.normalization.normalizer_tools.dto import RecipeItem
+from src.modules.normalization.normalizer_tools.dto import RecipeData, RecipeItem
 from src.modules.normalization.normalizer_tools.providers.ollama_handler import (
     OllamaHandler,
 )
@@ -86,11 +86,13 @@ def test_normalizer_service_delegates_to_normalizer():
     )
     service = NormalizerService(normalizer)
 
-    recipe = service.init_normalization("Mix the ingredients.")
+    recipe = service.init_normalization(
+        RecipeData(url="https://example.com", description="Mix the ingredients.")
+    )
 
     assert isinstance(recipe, RecipeItem)
     assert recipe.title == "Brownies"
-    assert normalizer.calls[0][0] == "Mix the ingredients."
+    assert normalizer.calls[0][0] == "Recipe Description: Mix the ingredients."
 
 
 def test_normalizer_retries_before_succeeding():
@@ -101,7 +103,9 @@ def test_normalizer_retries_before_succeeding():
         ]
     )
 
-    recipe = normalizer.normalize_recipe(intake="Make soup.")
+    recipe = normalizer.normalize_recipe(
+        intake=RecipeData(url="https://example.com", description="Make soup.")
+    )
 
     assert recipe.title == "Soup"
     assert len(normalizer.calls) == 2
@@ -116,7 +120,9 @@ def test_normalizer_retries_before_succeeding():
 )
 def test_fixture_cases_validate_recipe_normalization(case):
     normalizer = DummyNormalizer([json.dumps(case["expected"], ensure_ascii=False)])
-    recipe = normalizer.normalize_recipe(intake=case["recipe"])
+    recipe = normalizer.normalize_recipe(
+        intake=RecipeData(url="https://example.com", description=case["recipe"])
+    )
     _assert_recipe_matches(recipe, case["expected"])
 
 
@@ -134,7 +140,9 @@ def test_ollama_normalizer_prompt_works_for_recipe_text():
         "Instructions: Mix the dry ingredients. Add the wet ingredients. Bake at 350°F for 25 minutes."
     )
 
-    recipe = normalizer.normalize_recipe(intake=transcript)
+    recipe = normalizer.normalize_recipe(
+        intake=RecipeData(url="https://example.com", description=transcript)
+    )
 
     assert isinstance(recipe, RecipeItem)
     assert recipe.is_recipe is True
