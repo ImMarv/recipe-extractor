@@ -1,10 +1,21 @@
 from abc import ABC, abstractmethod
 
-from ...modules.normalization.normalizer_tools.dto import VideoComment, VideoMetadata
+from ...modules.normalization.normalizer_tools.dto import VideoComment, VideoMetadata, VideoIntake
 
 
 class BaseScraper(ABC):
     """Abstract class for yt-dlp adapters"""
+
+    @abstractmethod
+    def extract_intake(self, url: str) -> VideoIntake:
+        """_summary_
+
+        Args:
+            url (str): The video url to extract the description from
+
+        Returns:
+            VideoIntake: The extracted video metadata
+        """
 
     @abstractmethod
     def extract_description(self, url: str) -> VideoMetadata:
