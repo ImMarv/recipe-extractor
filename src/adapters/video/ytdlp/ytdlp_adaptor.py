@@ -3,13 +3,14 @@ from typing import Any
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
+from ....modules.normalization.normalizer_tools.dto import VideoComment, VideoMetadata
 from ..abc_base_scraper import BaseScraper
 
 
 class YtDlpAdaptor(BaseScraper):
     """Adapter for yt-dlp library to extract metadata and audio from video URLs"""
 
-    def extract_description(self, url: str) -> dict:
+    def extract_description(self, url: str) -> VideoMetadata:
         ydl_opts: dict[str, Any] = {
             "quiet": True,
             "skip_download": True,
@@ -18,12 +19,12 @@ class YtDlpAdaptor(BaseScraper):
         try:
             with YoutubeDL(ydl_opts) as ydl:  # type: ignore
                 info_dict = ydl.extract_info(url, download=False)
-                return {
-                    "title": info_dict.get("title", ""),
-                    "description": info_dict.get("description", ""),
-                    "uploader": info_dict.get("uploader", ""),
-                    "upload_date": info_dict.get("upload_date", ""),
-                }
+                return VideoMetadata(
+                    title=info_dict.get("title") or "",
+                    description=info_dict.get("description") or "",
+                    uploader=info_dict.get("uploader") or "",
+                    upload_date=info_dict.get("upload_date") or "",
+                )
         except DownloadError as e:
             raise RuntimeError(f"Failed to extract metadata: {e}") from e
 
@@ -45,7 +46,7 @@ class YtDlpAdaptor(BaseScraper):
         with YoutubeDL(ydl_opts) as ydl:  # type: ignore
             ydl.download([url])
 
-    def extract_comments(self, url: str) -> list[dict]: # tests needed
+    def extract_comments(self, url: str) -> list[VideoComment]:
         ydl_opts = {
             "quiet": True,
             "skip_download": True,
@@ -64,11 +65,11 @@ class YtDlpAdaptor(BaseScraper):
                 comments = info_dict.get("comments", [])
                 # check individual comment like count
                 return [
-                    {
-                        "author": comment.get("author", ""),
-                        "text": comment.get("text", ""),
-                        "like_count": comment.get("like_count", 0),
-                    }
+                    VideoComment(
+                        author=comment.get("author") or "",
+                        text=comment.get("text") or "",
+                        like_count=comment.get("like_count") or 0,
+                    )
                     for comment in comments
                 ]
         except DownloadError as e:
