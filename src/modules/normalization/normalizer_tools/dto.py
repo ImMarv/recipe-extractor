@@ -43,7 +43,11 @@ class VideoMetadata(BaseModel):
 class VideoComment(BaseModel):
     author: str = ""
     text: str = ""
+    like_count: int = 0
 
+class VideoIntake(BaseModel):
+    metadata: VideoMetadata
+    comments: list[VideoComment] = Field(default_factory=list)
 class PipelineResult(BaseModel):
     state: str
     recipe: RecipeItem | None = None

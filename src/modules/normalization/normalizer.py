@@ -4,7 +4,7 @@ import json
 from abc import ABC, abstractmethod
 from typing import Any
 
-from .normalizer_tools.dto import RecipeItem
+from .normalizer_tools.dto import Ingredient, RecipeData, RecipeItem
 
 
 class Normalizer(ABC):
@@ -59,10 +59,10 @@ class Normalizer(ABC):
     def normalize_recipe(
         self,
         *,
-        intake: str | None = None,
+        intake: RecipeData,
         system_prompt: str | None = None,
         max_retries: int = 3,
-    ) -> RecipeItem:  # note: There is something wrong with the normalizer. It seems to be being fed the URL, as opposed to the actual data needed. It needs to be fixed.
+    ) -> RecipeItem:
         """_summary_
 
         Args:
@@ -79,7 +79,7 @@ class Normalizer(ABC):
         """
 
         return self._call_with_retry(
-            intake=intake.strip(),
+            intake=self._parse_intake(intake_data=intake).strip(),
             system_prompt=system_prompt or self.default_system_prompt,
             max_retries=max_retries,
         )
@@ -92,7 +92,6 @@ class Normalizer(ABC):
         max_retries: int = 3,
     ) -> RecipeItem:
         last_error: Exception | None = None
-        transient_errors = self._transient_errors()
 
         for attempt in range(max_retries):
             try:
@@ -112,6 +111,16 @@ class Normalizer(ABC):
     @abstractmethod
     def _make_request(self, *, intake: str, system_prompt: str) -> Any:
         """Send the request to the backing LLM and return the raw response payload."""
+
+    def _parse_intake(self, *, intake_data: RecipeData) -> str:
+        sections = []
+        if intake_data.description:
+            sections.append(f"Recipe Description: {intake_data.description}")
+        if intake_data.comments:
+            sections.append(f"Additional Context: {intake_data.comments}")
+        if not sections:
+            raise ValueError("Intake data is missing comments and description")
+        return "\n".join(sections)
 
     def _parse_recipe(self, response: Any) -> RecipeItem:
         if isinstance(response, RecipeItem):
@@ -138,21 +147,6 @@ class Normalizer(ABC):
         if isinstance(response, dict):
             return self._coerce_recipe_payload(response)
 
-        if isinstance(response, dict):
-            # Ensure the dictionary is in the correct format
-            if not all(
-                key in response
-                for key in (
-                    "is_recipe",
-                    "title",
-                    "ingredients",
-                    "equipment",
-                    "instructions",
-                )
-            ):
-                raise ValueError("LLM response was not in the correct format")
-            return RecipeItem.model_validate(response)
-
         raise TypeError(f"Unsupported LLM response type: {type(response)!r}")
 
     def _coerce_recipe_payload(self, payload: Any) -> RecipeItem:
@@ -177,9 +171,9 @@ class Normalizer(ABC):
 
         return RecipeItem.model_validate(normalized_payload)
 
-    def _coerce_ingredient(self, ingredient: Any) -> dict[str, Any]:
+    def _coerce_ingredient(self, ingredient: Any) -> Ingredient:
         if isinstance(ingredient, str):
-            return {"item": ingredient, "yield": None}
+            return Ingredient(item=ingredient)
 
         if not isinstance(ingredient, dict):
             raise TypeError(f"Unsupported ingredient format: {type(ingredient)!r}")
@@ -191,7 +185,7 @@ class Normalizer(ABC):
             normalized["yield"] = normalized.pop("yield_amount")
         if "item" not in normalized and "name" in normalized:
             normalized["item"] = normalized.pop("name")
-        return normalized
+        return Ingredient.model_validate(normalized)
 
     def _strip_code_fences(self, response_text: str) -> str:
         if response_text.startswith("```"):

@@ -1,5 +1,6 @@
 from ..intake.helpers.intake_helpers import IntakeState
 from ..intake.service import IntakeService
+from ..normalization.normalizer_tools.dto import PipelineResult
 from ..normalization.service import NormalizerService
 
 
@@ -12,7 +13,7 @@ class PipelineService:
         self.intake_service = intake_service
         self.normalizer = normalizer_service
 
-    def init_intake_pipeline(self, url):
+    def init_intake_pipeline(self, url: str) -> dict[str, object]:
         """
         Process the intake from the given URL and determine its state.
 
@@ -27,10 +28,15 @@ class PipelineService:
             raw_intake = self.intake_service.get_intake(url)
             normalized_recipe = self.normalizer.init_normalization(
                 raw_intake
-            ).model_dump(mode="json")
-            return {"state": state.value, "recipe": normalized_recipe}
+            )
+            result = PipelineResult(state=state.value, recipe=normalized_recipe)
+            return result.model_dump(mode="json", exclude_none=True)
         if state in (IntakeState.REJECT, IntakeState.DOUBT):
             # If the intake is not a recipe or is doubtful, return the state
-            return {"state": state.value}
+            return PipelineResult(state=state.value).model_dump(
+                mode="json", exclude_none=True
+            )
 
-        return {"state": state.value}
+        return PipelineResult(state=state.value).model_dump(
+            mode="json", exclude_none=True
+        )
