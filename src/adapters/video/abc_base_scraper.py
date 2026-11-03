@@ -1,6 +1,10 @@
 from abc import ABC, abstractmethod
 
-from ...modules.normalization.normalizer_tools.dto import VideoComment, VideoMetadata, VideoIntake
+from ...modules.normalization.normalizer_tools.dto import (
+    VideoComment,
+    VideoIntake,
+    VideoMetadata,
+)
 
 
 class BaseScraper(ABC):

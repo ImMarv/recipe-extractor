@@ -4,7 +4,11 @@ from pathlib import Path
 import pytest
 
 from src.adapters.video.abc_base_scraper import BaseScraper
-from src.modules.normalization.normalizer_tools.dto import VideoComment, VideoIntake, VideoMetadata
+from src.modules.normalization.normalizer_tools.dto import (
+    VideoComment,
+    VideoIntake,
+    VideoMetadata,
+)
 
 
 class YTDLPDummy(BaseScraper):
