@@ -3,7 +3,11 @@ from typing import Any
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
-from ....modules.normalization.normalizer_tools.dto import VideoComment, VideoMetadata, VideoIntake
+from ....modules.normalization.normalizer_tools.dto import (
+    VideoComment,
+    VideoIntake,
+    VideoMetadata,
+)
 from ..abc_base_scraper import BaseScraper
 
 
