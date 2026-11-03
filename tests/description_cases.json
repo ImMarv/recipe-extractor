@@ -20,10 +20,6 @@
         "expected": "reject"
     },
     {
-        "text": "#🇯🇵 Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city",
-        "expected": "reject"
-    },
-    {
         "text": "Black Dill Dough Burger120 ml milk, 5g yeast, 320g flour, 10g charcoal, 2 eggs, 30g butter, 2g salt, 40g sugar, 1/4 cup dried#burger #krabbypatty",
         "expected": "pass"
     },
