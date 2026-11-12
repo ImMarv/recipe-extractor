@@ -44,11 +44,12 @@ class IntakeService:
         checked_comments = "\n".join(
             comment.text
             for comment in extracted.comments
-            if helper.intake_is_recipe(comment.text) and extracted.comments is not None
+            if helper.intake_is_recipe(comment.text) is IntakeState.PASS
+            and extracted.comments is not None
         )
 
         return RecipeData(
             url=url,
-            description=metadata.description,
+            description=metadata.description or None,
             comments=checked_comments or None,
         )
