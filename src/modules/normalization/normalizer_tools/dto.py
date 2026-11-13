@@ -20,11 +20,34 @@ class RecipeItem(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     def __json__(self):
-        return self.model_dump()
+        return self.model_dump_json()
 
 
-class Recipe(BaseModel):
-    recipe_source_platform: str
-    recipe_source_platform_url: str
-    recipe_source_language: str
-    recipe: RecipeItem
+class RecipeData(BaseModel):
+    url: str
+    description: str | None = None
+    comments: str | None = None
+    transcript: str | None = None
+
+    def __json__(self):
+        return self.model_dump_json()
+
+
+class VideoMetadata(BaseModel):
+    title: str = ""
+    description: str = ""
+    uploader: str = ""
+    upload_date: str = ""
+
+
+class VideoComment(BaseModel):
+    author: str = ""
+    text: str = ""
+    like_count: int = 0
+
+class VideoIntake(BaseModel):
+    metadata: VideoMetadata
+    comments: list[VideoComment] = Field(default_factory=list)
+class PipelineResult(BaseModel):
+    state: str
+    recipe: RecipeItem | None = None

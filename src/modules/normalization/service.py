@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 from .normalizer import Normalizer
-from .normalizer_tools.dto import RecipeItem
+from .normalizer_tools.dto import RecipeData, RecipeItem
 
 
 class NormalizerService:
     def __init__(self, normalizer: Normalizer):
         self.normalizer = normalizer
 
-    def init_normalization(self, intake_recipe: str | None = None) -> RecipeItem:
+    def init_normalization(self, intake_recipe: RecipeData) -> RecipeItem:
         """_summary_
 
         Args:

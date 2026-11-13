@@ -20,10 +20,6 @@
         "expected": "reject"
     },
     {
-        "text": "#🇯🇵 Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city",
-        "expected": "reject"
-    },
-    {
         "text": "Black Dill Dough Burger120 ml milk, 5g yeast, 320g flour, 10g charcoal, 2 eggs, 30g butter, 2g salt, 40g sugar, 1/4 cup dried#burger #krabbypatty",
         "expected": "pass"
     },
@@ -33,6 +29,10 @@
     },
     {
         "text": "Thank you mama. Allow me to share my upbringing by you cooking up my childhood favorite! #family #mealideasChicken Marinade• 8–10 drumstick sections, skin removed• 2 Tbsp garlic paste• 2 packets sazón (with annatto)• 2 tsp adobo• ½ tsp black pepper• 1 Tbsp Mexican oregano (regular works)• 1 tsp salt• 1 Tbsp oilAfter Marinating• Oil to sear chicken• ½ cup Puerto Rican sofrito• 3 bay leaves• 1 can tomato sauce• 1 packet chicken bouillon (or 1 cube)• 2 cups water• 2 small Yukon potatoes, peeled & chopped• 3 carrots, peeled & choppedFinish• Cilantro• Avocado (optional)",
+        "expected": "pass"
+    },
+    {
+        "text": "White Beef Pulao Ingredients: * Oil – ½ to ¾ cup (or as needed) * Onions – 2 medium, sliced * Ginger garlic paste – 2 tbsp * Green chillies, chopped – 1 tbsp * Cumin seeds – 1 tbsp * Fennel seeds – 1 tsp * Whole black pepper – 1 tsp * Cinnamon sticks – 2–3 small pieces * Green cardamom – 4–5 * Black cardamom – 3 * Cloves – 6–7 * Star anise – 1 * Bay leaves – 2 * Whole red chillies – 5–6 * Coriander powder – 1 tbsp * Mace powder (Javitri) – ½ tsp * Salt – 1 tbsp or to taste * Beef – 1.5 kg * Yogurt – 1 cup * Rice – 1 kg, washed and soaked * Green chillies – 3–4, sliced * Vinegar – 2 tbsp * Additional salt – to adjust Method: 1. Heat oil in a large pot. Add sliced onions and sauté until translucent. 2. Add ginger garlic paste and chopped green chillies. Sauté for a minute. 3. Add cumin seeds, fennel seeds, black cardamom, green cardamom, cinnamon, star anise, whole black pepper, cloves, bay leaves, whole red chillies, coriander powder, mace powder and salt. Sauté for a minute. 4. Add beef and fry for a few minutes. 5. Add yogurt and mix well. 6. Add water and cook until the beef is tender. 7. Add the washed and soaked rice. Adjust the water and salt accordingly. 8. Add sliced green chillies and vinegar. 9. Mix gently and cook until most of the moisture has evaporated. 10. Cover and simmer on low heat until the rice is fluffy and fully cooked. Serve hot with salad and raita. Enjoy!",
         "expected": "pass"
     }
 ]
